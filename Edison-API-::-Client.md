@@ -1,5 +1,3 @@
-# Edison API
-
 ## Functions
 | URL | Method | Description | Note |
 | :--- | :---: | :-------------: | :--- | 
