@@ -11,8 +11,8 @@
 ##### Request
 | Param | Description | Example |
 | :---- | :---------: | :-----: |
-| id | DIMIGOIN 아이디 | admin |
-| pw | DIMIGOIN 비밀번호 | password
+| username | DIMIGOIN 아이디 | admin |
+| password | DIMIGOIN 비밀번호 | P@ssw0rd
 
 ##### Response
 ###### Success
