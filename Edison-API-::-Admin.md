@@ -1,7 +1,7 @@
 ## Functions
 | URL | Method | Description | Note |
 | :--- | :---: | :-------------: | :--- | 
-| [`/auth`](#auth) | `POST` | 로그인 | Form: id, pw |
+| [`/auth`](#auth) | `POST` | 로그인 | Form: username, password |
 | [`/places`](#places) | `POST` | 위치 목록 | Form: token |
 | [`/places/:id`](#placesid) | `POST` | 위치의 자세한 정보 | Form: token |
 
