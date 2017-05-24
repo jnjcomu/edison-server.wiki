@@ -1,13 +1,13 @@
 ## Functions
 | URL | Method | Description | Note |
 | :--- | :---: | :-------------: | :--- | 
-| [`/auth`](#auth) | `POST` | 로그인 | Form: `username`, `password` |
-| [`/ticket/new`](#authrenew) | `POST` | 새로운 티켓을 발급받음 | HEADER: `ticket/expire`, `ticket/token` |
-| [`/place/notice`](#placenotice) | `POST` | 위치 알림 | HEADER: `ticket/expire`, `ticket/token` , FIELD: `region`, `name` | 
+| `/auth`         | `POST` | 로그인 | `username` `password` |
+| `/auth/renew`   | `POST` | 새로운 티켓을 발급받음 | `token` |
+| `/place/notice` | `POST` | 위치 알림 | `token` `place` | 
 
 ## Function usages
 
-### `/auth`
+### POST `/auth`
 ##### Request
 | Param | Description | Example |
 | :---- | :---------: | :-----: |
@@ -20,8 +20,8 @@
 
 ###### 401
 
-### `/auth/renew`
-기존 토큰을 받아서 갱신해 줍니다.
+### POST `/auth/renew`
+헌 토큰을 받아서 새 토큰으로 갱신해 줍니다.
 
 ##### Request
 | Param | Description | Example |
@@ -29,7 +29,7 @@
 | token | 기존 토큰 | `eyJhbGciOiJIUzI1NiIsIn...` |
 
 ##### Response
-###### 200: 신규 토큰
+###### 200
 `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ`
 
 ### /place/notice
