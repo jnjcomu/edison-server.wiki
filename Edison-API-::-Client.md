@@ -12,19 +12,15 @@
 | Param | Description | Example |
 | :---- | :---------: | :-----: |
 | username | DIMIGOIN 아이디 | admin |
-| password | DIMIGOIN 비밀번호 | password
+| password | DIMIGOIN 비밀번호 | password |
 
 ##### Response
 ###### Success
 ```json
 {
-  "status" : 200,
-  "message" : "success",
-  "user_data" : {
+  "user" : {
     "name" : "최지훈",
-    "grade" : 1,
-    "clazz" : 1,
-    "number" : 1
+    "serial" : 1101
   },
   "ticket" : {
     "expires" : "2017-01-01 00:00:00",
@@ -34,27 +30,19 @@
 ```
 
 ###### Failure :: Authentication Error
-```json
-{
-  "status" : 401,
-  "message" : "failed",
-  "user_data" : null,
-  "ticket" : null
-}
-```
+> 401
 
 ### `/ticket/new`
 ##### Request
 | Param | Description | Example | Location |
 | :---- | :---------: | :-----: | :------: |
-| ticket/expires | 티켓 만료 일자 | 2017-01-01 00:00:00 | Header |
-| ticket/token | 티켓 토큰 | `eyJhbGciOiJIUzI1NiIsIn...` | Header |
+| Ticket-Expires | 티켓 만료 일자 | 2017-01-01 00:00:00 | Header |
+| Ticket-Token | 티켓 토큰 | `eyJhbGciOiJIUzI1NiIsIn...` | Header |
 
 ##### Response
 ###### Success
 ```json
 {
-  "status" : 200,
   "ticket" : {
     "expires" : "2017-01-01 00:00:00",
     "token" : "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
@@ -62,35 +50,23 @@
 }
 ```
 ###### Failure :: Token doesn't expires
-```json
-{
-  "status" : 403,
-  "ticket" : null
-}
-```
+> 403
 
 ### /place/notice
+내가 이 위치에 있다고 알림
 ##### Request
 | Param | Description | Example | Location |
 | :---- | :---------: | :-----: | :------: |
-| ticket/expires | 티켓 만료 일자 | 2017-01-01 00:00:00 | Header |
-| ticket/token | 티켓 토큰 | `eyJhbGciOiJIUzI1NiIsIn...` | Header |
-| region_id | 위치 고유코드 | 1 | Body |
-| name | 위치 이름 | "EB실" | Body |
+| Ticket-Expires | 티켓 만료 일자 | 2017-01-01 00:00:00 | Header |
+| Ticket-Token | 티켓 토큰 | `eyJhbGciOiJIUzI1NiIsIn...` | Header |
+| place | 위치 ID | 1032 | Body |
 
 ##### Response
 ###### Success
-```json
-{
-  "status" : 200,
-  "message" : "success"
-}
-```
+> 200
 
 ###### Failure :: Expired token
+> 403
 ```json
-{
-  "status" : 401,
-  "message" : "Failed. Please issue new token"
-}
+{ "message": "Failed. Please issue new token" }
 ```
