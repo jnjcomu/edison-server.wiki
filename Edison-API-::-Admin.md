@@ -9,9 +9,9 @@
 ### POST `/auth`
 ##### Request
 | Param | Description | Example |
-| :---- | :---------: | :-----: |
-| username | DIMIGO API 아이디 | admin |
-| password | DIMIGO API 비밀번호 | P@ssw0rd |
+| :---: | :---------: | :-----: |
+| `username` | DIMIGO API 아이디 | `admin` |
+| `password` | DIMIGO API 비밀번호 | `P@ssw0rd` |
 
 ##### Response
 ###### 200
@@ -27,7 +27,7 @@ DB에 존재하는 **모든** 위치를 보내 줍니다.
 
 ##### Request
 | Param | Description | Example |
-| :---- | :---------: | :-----: |
+| :---: | :---------: | :-----: |
 | `token` | 토큰 | `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ...` |
 
 ##### Response
@@ -76,8 +76,8 @@ DB에 존재하는 **모든** 위치를 보내 줍니다.
 
 ##### Request
 | Param | Description | Example |
-| :---- | :---------: | :-----: |
-| token | 토큰 | `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ...` |
+| :---: | :---------: | :-----: |
+| `token` | 토큰 | `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ...` |
 
 ##### Response
 ###### Success
