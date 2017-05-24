@@ -2,7 +2,7 @@
 | URL | Method | Description | Note |
 | :--- | :---: | :-------------: | :--- | 
 | [`/auth`](#auth) | `POST` | 로그인 | Form: `username`, `password` |
-| [`/ticket/new`](#ticketnew) | `POST` | 새로운 티켓을 발급받음 | HEADER: `ticket/expire`, `ticket/token` |
+| [`/ticket/new`](#authrenew) | `POST` | 새로운 티켓을 발급받음 | HEADER: `ticket/expire`, `ticket/token` |
 | [`/place/notice`](#placenotice) | `POST` | 위치 알림 | HEADER: `ticket/expire`, `ticket/token` , FIELD: `region`, `name` | 
 
 ## Function usages
@@ -15,58 +15,32 @@
 | password | DIMIGOIN 비밀번호 | password |
 
 ##### Response
-###### Success
-```json
-{
-  "user" : {
-    "name" : "최지훈",
-    "serial" : 1101
-  },
-  "ticket" : {
-    "expires" : "2017-01-01 00:00:00",
-    "token" : "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
-  }
-}
-```
+###### 200
+`eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ`
 
-###### Failure :: Authentication Error
-> 401
+###### 401
 
-### `/ticket/new`
+### `/auth/renew`
+기존 토큰을 받아서 갱신해 줍니다.
+
 ##### Request
-| Param | Description | Example | Location |
-| :---- | :---------: | :-----: | :------: |
-| Ticket-Expires | 티켓 만료 일자 | 2017-01-01 00:00:00 | Header |
-| Ticket-Token | 티켓 토큰 | `eyJhbGciOiJIUzI1NiIsIn...` | Header |
+| Param | Description | Example |
+| :---- | :---------: | :-----: |
+| token | 기존 토큰 | `eyJhbGciOiJIUzI1NiIsIn...` |
 
 ##### Response
-###### Success
-```json
-{
-  "ticket" : {
-    "expires" : "2017-01-01 00:00:00",
-    "token" : "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
-  }
-}
-```
-###### Failure :: Token doesn't expires
-> 403
+###### 200: 신규 토큰
+`eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ`
 
 ### /place/notice
-내가 이 위치에 있다고 알림
+내가 이 위치에 있다고 서버에게 알려줍니다.
+
 ##### Request
-| Param | Description | Example | Location |
-| :---- | :---------: | :-----: | :------: |
-| Ticket-Expires | 티켓 만료 일자 | 2017-01-01 00:00:00 | Header |
-| Ticket-Token | 티켓 토큰 | `eyJhbGciOiJIUzI1NiIsIn...` | Header |
-| place | 위치 ID | 1032 | Body |
+| Param | Description | Example |
+| :---- | :---------: | :-----: |
+| token | 토큰 | `eyJhbGciOiJIUzI1NiIsIn...` |
+| place | 위치 ID | 1032 |
 
 ##### Response
-###### Success
-> 200
-
-###### Failure :: Expired token
-> 403
-```json
-{ "message": "Failed. Please issue new token" }
-```
+###### 200
+###### 401
