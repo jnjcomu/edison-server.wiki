@@ -1,13 +1,10 @@
-## Functions
 | URL | Method | Description | Note |
 | :--- | :---: | :-------------: | :--- | 
 | `/auth`         | `POST` | 로그인 | `username` `password` |
 | `/auth/renew`   | `POST` | 새로운 티켓을 발급받음 | `token` |
 | `/place/notice` | `POST` | 위치 알림 | `token` `place` | 
 
-## Function usages
-
-### POST `/auth`
+## POST `/auth`
 ##### Request
 | Param | Description | Example |
 | :---- | :---------: | :-----: |
@@ -20,7 +17,7 @@
 
 ###### 401
 
-### POST `/auth/renew`
+## POST `/auth/renew`
 헌 토큰을 받아서 새 토큰으로 갱신해 줍니다.
 
 ##### Request
@@ -32,7 +29,7 @@
 ###### 200
 `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ`
 
-### POST /place/notice
+## POST /place/notice
 내가 이 위치에 있다고 서버에게 알려줍니다.
 
 ##### Request
