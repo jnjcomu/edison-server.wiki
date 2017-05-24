@@ -32,7 +32,7 @@
 ###### 200
 `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ`
 
-### /place/notice
+### POST /place/notice
 내가 이 위치에 있다고 서버에게 알려줍니다.
 
 ##### Request
