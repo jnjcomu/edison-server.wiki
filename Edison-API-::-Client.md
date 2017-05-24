@@ -1,8 +1,8 @@
 | URL | Method | Description | Note |
 | :--- | :---: | :-------------: | :--- | 
 | `/auth`         | `POST` | 로그인 | `username` `password` |
-| `/auth/renew`   | `POST` | 새로운 티켓을 발급받음 | `token` |
-| `/place/notice` | `POST` | 위치 알림 | `token` `place` | 
+| `/auth/renew`   | `POST` | 토큰 갱신 | `token` |
+| `/place/notice` | `POST` | 위치 전송 | `token` `place` | 
 
 ### POST `/auth`
 디미고 API 계정으로 로그인해 토큰을 받아옵니다.
@@ -10,8 +10,8 @@
 ##### Request
 | Param | Description | Example |
 | :---- | :---------: | :-----: |
-| username | DIMIGOIN 아이디 | admin |
-| password | DIMIGOIN 비밀번호 | password |
+| username | DIMIGO API 유저명 | admin |
+| password | DIMIGO API 비밀번호 | p@ssw0rd |
 
 ##### Response
 ###### 200
