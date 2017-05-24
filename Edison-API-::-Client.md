@@ -18,8 +18,8 @@
 ###### Success
 ```json
 {
-  "response_code" : 200,
-  "message" : "Success",
+  "status" : 200,
+  "message" : "success",
   "user_data" : {
     "name" : "최지훈",
     "grade" : 1,
@@ -36,8 +36,8 @@
 ###### Failure :: Authentication Error
 ```json
 {
-  "response_code" : 401,
-  "message" : "fail",
+  "status" : 401,
+  "message" : "failed",
   "user_data" : null,
   "ticket" : null
 }
@@ -54,7 +54,7 @@
 ###### Success
 ```json
 {
-  "response_code" : 200,
+  "status" : 200,
   "ticket" : {
     "expires" : "2017-01-01 00:00:00",
     "token" : "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
@@ -64,7 +64,7 @@
 ###### Failure :: Token doesn't expires
 ```json
 {
-  "response_code" : 403,
+  "status" : 403,
   "ticket" : null
 }
 ```
@@ -82,15 +82,15 @@
 ###### Success
 ```json
 {
-  "response_code" : 401,
-  "message" : "Success"
+  "status" : 200,
+  "message" : "success"
 }
 ```
 
 ###### Failure :: Expired token
 ```json
 {
-  "response_code" : 401,
+  "status" : 401,
   "message" : "Failed. Please issue new token"
 }
 ```
