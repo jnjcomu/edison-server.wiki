@@ -2,7 +2,7 @@
 | :--- | :---: | :-------------: | :--- | 
 | `/auth`         | `POST` | 로그인 | `username` `password` |
 | `/auth/renew`   | `POST` | 토큰 갱신 | `token` |
-| `/place/notice` | `POST` | 위치 전송 | `token` `place` | 
+| `/places/:id/enter` | `POST` | 위치 전송 | `token` | 
 
 ### POST `/auth`
 디미고 API 계정으로 로그인해 토큰을 받아옵니다.
@@ -39,14 +39,13 @@
 }
 ```
 
-### POST /place/notice
-내가 이 위치에 있다고 서버에게 알려줍니다.
+### POST /places/:id/enter
+내가 이 위치에 들어왔다고 서버에게 알려줍니다.
 
 ##### Request
 | Param | Description | Example |
 | :---- | :---------: | :-----: |
 | token | 토큰 | `eyJhbGciOiJIUzI1NiIsIn...` |
-| place | 위치 ID | 1032 |
 
 ##### Response
 ###### 200
