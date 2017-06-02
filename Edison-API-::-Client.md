@@ -8,10 +8,10 @@
 디미고 API 계정으로 로그인해 토큰을 받아옵니다.
 
 ##### Request
-| Param | Description | Example |
+| Form | Description | Example |
 | :---- | :---------: | :-----: |
-| username | DIMIGO API 유저명 | user |
-| password | DIMIGO API 비밀번호 | he110w0r1d |
+| username | DIMIGO API 유저명 | `user` |
+| password | DIMIGO API 비밀번호 | `he110w0r1d` |
 
 ##### Response
 ###### 200
