@@ -10,8 +10,8 @@
 ##### Request
 | Param | Description | Example |
 | :---- | :---------: | :-----: |
-| username | DIMIGO API 유저명 | admin |
-| password | DIMIGO API 비밀번호 | p@ssw0rd |
+| username | DIMIGO API 유저명 | user |
+| password | DIMIGO API 비밀번호 | he110w0r1d |
 
 ##### Response
 ###### 200
