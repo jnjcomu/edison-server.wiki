@@ -39,7 +39,7 @@
 }
 ```
 
-### POST /places/:id/enter
+### POST `/places/:id/enter`
 내가 이 위치에 들어왔다고 서버에게 알려줍니다.
 
 ##### Request
