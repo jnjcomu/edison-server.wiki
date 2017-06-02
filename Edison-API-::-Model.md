@@ -4,7 +4,7 @@
 ## JWT?
 **JWT**은 필요한 유저 정보를 내장할 수 있기 때문에 DB에 다시 쿼리를 날릴 필요가 없으며, [**HMAC** 알고리즘](https://en.wikipedia.org/?title=HMAC-SHA256)으로 서명되어 있어 신뢰할 수 있습니다. 물론 **RSA**를 사용할 수도 있고요! 자세한 정보는 [여기](https://jwt.io)에 가서 찾아 보세요.
 
-## User 스키마
+## Payload 구조
 ```json
 {
   "id": 907,
