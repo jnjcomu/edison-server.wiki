@@ -35,7 +35,7 @@
 | `name` | `string` | 실명 | |
 | `email` | `string` | 이메일 | |
 | `gender` | `char` | 성별 | [:link:](#gender) |
-| `userType` | `char` | 유저 유형 | [:link:](#userType) |
+| `userType` | `char` | 유저 유형 | [:link:](#usertype) |
 | `information` | `object` | 추가 정보 | [:link:](#information) |
 | `isHassan` | `boolean` | 핫산 여부 | |
 | `tokenNumber` | `number` | 현재 발행된 토큰의 고유번호 | :heavy_plus_sign: |
